@@ -1,0 +1,71 @@
+{
+  "info": {
+    "name": "Fabric Account API",
+    "_postman_id": "12345678-aaaa-bbbb-cccc-1234567890ab",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/health"
+      }
+    },
+    {
+      "name": "Create Account",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/api/accounts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\": \"ACC1001\", \"dealerId\": \"D001\", \"msisdn\": \"9876543210\", \"mpin\": \"4321\", \"balance\": 1000, \"status\": \"ACTIVE\", \"transAmount\": 0, \"transType\": \"\", \"remarks\": \"initial\"}"
+        }
+      }
+    },
+    {
+      "name": "Read Account",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/accounts/ACC1001"
+      }
+    },
+    {
+      "name": "List Accounts",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/accounts"
+      }
+    },
+    {
+      "name": "Update Balance",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8080/api/accounts/ACC1001/balance",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"delta\": 250, \"remarks\": \"topup\", \"transType\": \"CREDIT\"}"
+        }
+      }
+    },
+    {
+      "name": "Account History",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/accounts/ACC1001/history"
+      }
+    }
+  ]
+}
